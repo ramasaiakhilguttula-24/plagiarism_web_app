@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plagiarism Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container glass">
+    <h2>Plagiarism Analysis Report</h2>
+
+    <!-- TEXT RESULT -->
+    <div class="card">
+        <h3>📄 Text Similarity</h3>
+
+        {% if text_similarity < 30 %}
+            {% set level = 'LOW' %}
+            {% set cls = 'low' %}
+        {% elif text_similarity < 70 %}
+            {% set level = 'MEDIUM' %}
+            {% set cls = 'medium' %}
+        {% else %}
+            {% set level = 'HIGH' %}
+            {% set cls = 'high' %}
+        {% endif %}
+
+        <span class="badge {{ cls }}">{{ level }}</span>
+
+        <div class="progress">
+            <div class="progress-bar {{ cls }}" style="width: {{ text_similarity }}%">
+                {{ text_similarity }}%
+            </div>
+        </div>
+
+        <canvas id="textChart"></canvas>
+    </div>
+
+    <!-- CODE RESULT -->
+    <div class="card">
+        <h3>💻 Code Similarity</h3>
+
+        {% if code_similarity < 30 %}
+            {% set level = 'LOW' %}
+            {% set cls = 'low' %}
+        {% elif code_similarity < 70 %}
+            {% set level = 'MEDIUM' %}
+            {% set cls = 'medium' %}
+        {% else %}
+            {% set level = 'HIGH' %}
+            {% set cls = 'high' %}
+        {% endif %}
+
+        <span class="badge {{ cls }}">{{ level }}</span>
+
+        <div class="progress">
+            <div class="progress-bar {{ cls }}" style="width: {{ code_similarity }}%">
+                {{ code_similarity }}%
+            </div>
+        </div>
+
+        <canvas id="codeChart"></canvas>
+    </div>
+
+    <div class="back-link">
+        <a href="/">⬅ Run New Analysis</a>
+    </div>
+</div>
+
+<script>
+    const textValue = {{ text_similarity }};
+    const codeValue = {{ code_similarity }};
+
+    // TEXT PIE
+    new Chart(document.getElementById('textChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Plagiarized', 'Original'],
+            datasets: [{
+                data: [textValue, 100 - textValue],
+                backgroundColor: ['#ed8936', '#edf2f7']
+            }]
+        }
+    });
+
+    // CODE PIE
+    new Chart(document.getElementById('codeChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Plagiarized', 'Original'],
+            datasets: [{
+                data: [codeValue, 100 - codeValue],
+                backgroundColor: ['#e53e3e', '#edf2f7']
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plagiarism Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Plagiarism Detection System</h1>
+    <p style="text-align:center;color:#666;">
+        Text & Code Similarity Analysis
+    </p>
+
+    <form action="/check" method="POST" enctype="multipart/form-data">
+
+        <h3>📄 Text Files</h3>
+        <input type="file" name="text_file1" required>
+        <input type="file" name="text_file2" required>
+
+        <h3>💻 Code Files</h3>
+        <input type="file" name="code_file1" required>
+        <input type="file" name="code_file2" required>
+
+        <button type="submit">Analyze Plagiarism</button>
+    </form>
+</div>
+
+</body>
+</html>
